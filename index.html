@@ -224,6 +224,7 @@ h2{font-size:26px;line-height:1.1;margin:8px 4px 4px;text-wrap:balance}
   <div class="card" id="reglas"><b>📜 Reglas del muro</b>
     <ol class="rules"><li>Aquí se escucha, no se juzga.</li><li>Nada de insultos, burlas, acoso ni discriminación.</li><li>No des consejos médicos ni sobre medicamentos. Comparte tu experiencia, no diagnósticos.</li><li>No publiques datos personales tuyos ni de otros: teléfonos, direcciones, nombres completos.</li><li>Nada de ventas, publicidad ni enlaces sospechosos.</li><li>Nada que anime a alguien a hacerse daño. Si alguien está en peligro, muéstrale el botón <b>Ayuda ahora</b>.</li></ol>
     <span class="note">Quien rompa estas reglas puede ser bloqueado.</span></div>
+  <div class="card"><b>📄 Términos y privacidad</b><br><button class="linkish" id="openLegal">Leer los términos de uso y el aviso de privacidad</button></div>
   <div class="card"><b>Nuestro compromiso</b><br>Aquí te escuchan personas, no profesionales de guardia. Si lo que sientes es muy fuerte, habla hoy con alguien de confianza o con una de estas líneas.</div>
 </section>
 
@@ -268,6 +269,9 @@ nav button.on{color:var(--blue)}
 .ob p{color:var(--mute)}
 .ob input{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:12px;font-size:18px;text-align:center;font-weight:800}
 .ob ol{text-align:left;padding-left:20px}.ob li{margin:8px 0}
+#legal{z-index:55}.legal{font-size:15px}.legal h4{margin:16px 0 6px;font-size:17px}.legal li{margin:6px 0}
+.agree{display:flex;gap:10px;align-items:flex-start;text-align:left;margin:12px 0 0;font-size:15px}.agree input{width:24px;height:24px;flex:none;margin-top:2px}
+.typing{font-size:13px;color:var(--mute);font-weight:700;padding:2px 6px;min-height:20px}
 </style>
 <div class="sheet hide" id="compose"><div class="panel">
   <h3>Formular una pregunta<button id="closeC" aria-label="Cerrar">✕</button></h3>
@@ -288,12 +292,39 @@ nav button.on{color:var(--blue)}
 <div class="sheet hide" id="chat"><div class="panel chatp">
   <h3><span id="chatWho"></span><button id="closeChat" aria-label="Cerrar">✕</button></h3>
   <div id="msgs" class="msgs"></div>
+  <div class="typing" id="typing"></div>
   <div id="chatEnded" class="alertcard hide">Esta conversación terminó. 💙 Gracias por estar aquí.</div>
   <div class="chatin" id="chatInRow"><textarea id="chatIn" class="fld" maxlength="2000" placeholder="Escribe con calma…"></textarea><button class="send" id="chatSend">Enviar</button></div>
-  <div class="chatact"><button class="linkish" id="chatEnd">Terminar</button><button class="linkish" id="chatBlock">Bloquear</button><button class="linkish" id="chatRep" style="color:var(--red)">Reportar</button></div>
+  <div class="chatact" id="chatAct"><button class="linkish" id="chatEnd">Terminar</button><button class="linkish" id="chatBlock">Bloquear</button><button class="linkish" id="chatRep" style="color:var(--red)">Reportar</button></div>
   <p class="note" style="text-align:center;margin-top:4px">Solo texto. No compartas teléfonos, direcciones ni redes sociales.</p>
 </div></div>
 <div id="hugAlert" class="alertbar hide"><span class="beat" style="font-size:26px">💓</span><span id="hugAlertTx">Alguien necesita un abrazo</span><button id="hugAlertGo">Ver</button></div>
+<div class="sheet hide" id="legal"><div class="panel">
+  <h3>📄 Términos y privacidad<button id="closeL" aria-label="Cerrar">✕</button></h3>
+  <div class="legal">
+  <p class="note">Última actualización: 13 de diciembre de 2026</p>
+  <h4>Términos de uso</h4>
+  <ol>
+   <li><b>Qué es Te Abrazo.</b> Un espacio gratuito y anónimo de escucha entre personas. <b>No es un servicio de salud, terapia ni emergencias.</b> Quienes acompañan en “Estoy aquí” son voluntarios, no profesionales.</li>
+   <li><b>Edad.</b> Debes tener <b>18 años o más</b> para usar la app.</li>
+   <li><b>Emergencias.</b> Si estás en peligro, llama al <b>911</b>. Si piensas en hacerte daño, llama o escribe al <b>988</b> (marca 2 para español).</li>
+   <li><b>Respeto.</b> No se permiten insultos, acoso, discriminación, contenido sexual, amenazas, consejos médicos ni compartir datos personales (teléfonos, direcciones, redes sociales).</li>
+   <li><b>Moderación.</b> Podemos ocultar contenido, pausar el rol de “Estoy aquí” o bloquear cuentas que rompan estas reglas.</li>
+   <li><b>Lo que publicas.</b> Lo que escribes en el muro lo ven los demás usuarios con tu seudónimo. Tú eres responsable de lo que publicas.</li>
+   <li><b>Sin garantías.</b> La app se ofrece tal como está y puede cambiar o tener fallas. No respondemos por decisiones tomadas a partir de lo que otras personas escriban.</li>
+  </ol>
+  <h4>Aviso de privacidad</h4>
+  <ul>
+   <li><b>Qué guardamos:</b> tu seudónimo y avatar; lo que publicas, comentas y los abrazos que das; tu ánimo diario (solo lo ves tú); y los mensajes de los chats privados.</li>
+   <li><b>Chats privados:</b> solo los ven las dos personas de la conversación. Si alguien reporta un chat, los últimos 30 mensajes se envían a moderación para revisarlo.</li>
+   <li><b>Soltar:</b> lo que escribes y sueltas <b>no se guarda en ningún lado</b>.</li>
+   <li><b>Correo:</b> solo se pide para ser de “Estoy aquí” o para entrar desde otro teléfono. Nadie en la app lo ve y nunca te enviaremos publicidad.</li>
+   <li><b>Sin anuncios ni venta de datos.</b> No vendemos ni compartimos tu información con anunciantes.</li>
+   <li><b>Dónde se guarda:</b> en los servidores de Supabase (base de datos) y GitHub Pages (la página), que procesan los datos para que la app funcione.</li>
+   <li><b>Borrar tu cuenta:</b> escríbenos a <a href="mailto:teabrazodesdeelalma2026@gmail.com">teabrazodesdeelalma2026@gmail.com</a> desde la app con tu seudónimo y la borramos junto con lo que publicaste.</li>
+  </ul>
+  </div>
+</div></div>
 <div class="sheet hide" id="onboard"><div class="panel ob" id="obPanel"></div></div>
 
 <script>
@@ -428,7 +459,7 @@ $('letgo').onclick=()=>{
 
 /* ===== Abrazos: "Necesito un abrazo", "Estoy aquí" y chat privado ===== */
 const HOME=location.origin+location.pathname;
-let hs=null,myReq=null,chats=[],hReqs=[],seenReq=new Set(S.get('seenReq',[])),knownChats=new Set(),tHelper=null,tReq=null,tChats=null,tChat=null,chatId=null,chatLast=0,actx=null,firstChats=true;
+let chCh=null,typT=null,lastTyp=0,sending=false,hs=null,myReq=null,chats=[],hReqs=[],seenReq=new Set(S.get('seenReq',[])),knownChats=new Set(),tHelper=null,tReq=null,tChats=null,tChat=null,chatId=null,chatLast=0,actx=null,firstChats=true;
 const rpcErr=e=>{const m=(e&&e.message)||'';return /FALTA_CORREO/.test(m)?'Primero confirma tu correo.':/BLOQUEADO/.test(m)?'Tu cuenta está bloqueada.':/YA_ACOMPANADO/.test(m)?'Esa persona ya está acompañada. 💙':/NO_DISPONIBLE/.test(m)?'Esa persona ya no está disponible. Elige otra.':/NO_AUTORIZADO/.test(m)?'No tienes permiso para esto.':'Algo falló. Intenta de nuevo.'};
 function heartbeat(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();[0,.28].forEach(d=>{const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime+d;o.frequency.value=d?520:620;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+.22);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.25)})}catch(e){}try{navigator.vibrate&&navigator.vibrate([120,120,120,400,120,120,120])}catch(e){}}
 function hugAlert(tx,act){if(view==='abrazo'||!$('chat').classList.contains('hide')){heartbeat();return}$('hugAlertTx').textContent=tx;$('hugAlert').classList.remove('hide');$('hugAlertGo').onclick=()=>{$('hugAlert').classList.add('hide');act()};heartbeat();clearTimeout($('hugAlert')._t);$('hugAlert')._t=setTimeout(()=>$('hugAlert').classList.add('hide'),20000)}
@@ -514,7 +545,8 @@ $('helperBox').addEventListener('click',async e=>{
 
 /* --- Chat privado --- */
 async function openChat(id){
- chatId=id;chatLast=0;$('msgs').innerHTML='';$('chatEnded').classList.add('hide');$('chatInRow').classList.remove('hide');
+ chatId=id;chatLast=0;$('msgs').innerHTML='';$('typing').textContent='';$('chatEnded').classList.add('hide');$('chatInRow').classList.remove('hide');$('chatAct').classList.remove('hide');
+ joinChatChannel(id);
  const c=chats.find(x=>x.id===id);$('chatWho').textContent=c?`${c.avatar} ${c.name}`:'Chat';
  $('chat').classList.remove('hide');await loadMsgs();clearInterval(tChat);tChat=setInterval(loadMsgs,3000);$('chatIn').focus();
 }
@@ -524,15 +556,21 @@ async function loadMsgs(){
   box.insertAdjacentHTML('beforeend',data.map(m=>`<div class="bub ${m.sender_id===me.id?'me':'ot'}">${esc(m.body)}<small>${new Date(m.created_at).toLocaleTimeString('es',{hour:'numeric',minute:'2-digit'})}</small></div>`).join(''));
   if(chatLast&&data.some(m=>m.sender_id!==me.id))heartbeat();chatLast=data[data.length-1].id;S.set('read_'+chatId,chatLast);if(near)box.scrollTop=box.scrollHeight}
  if(!chatLast&&!data.length)$('msgs').innerHTML=`<p class="note" style="text-align:center">💓 Ya están conectados. Saluda con calma; no hay prisa.</p>`;
- const {data:cs}=await sb.rpc('my_chats');chats=cs||[];if(!chats.some(x=>x.id===chatId)){$('chatEnded').classList.remove('hide');$('chatInRow').classList.add('hide');clearInterval(tChat)}
+ const {data:cs}=await sb.rpc('my_chats');chats=cs||[];if(!chats.some(x=>x.id===chatId)){$('chatEnded').classList.remove('hide');$('chatInRow').classList.add('hide');$('chatAct').classList.add('hide');$('typing').textContent='';clearInterval(tChat)}
 }
-async function sendChat(){const v=$('chatIn').value.trim();if(!v)return;
+async function sendChat(){if(sending)return;const v=$('chatIn').value.trim();if(!v)return;
  if(/(\+?\d[\d\s().-]{7,}\d)|@\w|whats ?app|instagram|facebook|telegram|tik ?tok/i.test(v)){msg('Por seguridad, no compartas teléfonos ni redes sociales aquí. 💙');return}
- $('chatSend').disabled=true;const {error}=await sb.from('chat_messages').insert({request_id:chatId,body:v});$('chatSend').disabled=false;
- if(error){msg(lim(error)?'Vas muy rápido. Espera un momento.':'No se pudo enviar. ¿Terminó la conversación?');loadMsgs();return}$('chatIn').value='';loadMsgs()}
+ sending=true;$('chatSend').disabled=true;$('chatIn').value='';const {error}=await sb.from('chat_messages').insert({request_id:chatId,body:v});sending=false;$('chatSend').disabled=false;
+ if(error){$('chatIn').value=v;msg(lim(error)?'Vas muy rápido. Espera un momento.':'No se pudo enviar. ¿Terminó la conversación?');loadMsgs();return}try{chCh&&chCh.send({type:'broadcast',event:'msg',payload:{}})}catch(e){}loadMsgs()}
 $('chatSend').onclick=sendChat;
+function joinChatChannel(id){try{if(chCh)sb.removeChannel(chCh)}catch(e){}chCh=null;try{
+ chCh=sb.channel('chat-'+id,{config:{broadcast:{self:false}}})
+  .on('broadcast',{event:'typing'},()=>{const c=chats.find(x=>x.id===chatId);$('typing').textContent='✍️ '+(c?c.name:'')+' está escribiendo…';clearTimeout(typT);typT=setTimeout(()=>$('typing').textContent='',4000)})
+  .on('broadcast',{event:'msg'},()=>{$('typing').textContent='';loadMsgs()})
+  .subscribe()}catch(e){chCh=null}}
+$('chatIn').addEventListener('input',()=>{const n=Date.now();if(chCh&&n-lastTyp>2000){lastTyp=n;try{chCh.send({type:'broadcast',event:'typing',payload:{}})}catch(e){}}});
 $('chatIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat()}});
-$('closeChat').onclick=()=>{$('chat').classList.add('hide');clearInterval(tChat);chatId=null;if(view==='abrazo')renderAbrazo()};
+$('closeChat').onclick=()=>{$('chat').classList.add('hide');clearInterval(tChat);chatId=null;try{if(chCh)sb.removeChannel(chCh)}catch(e){}chCh=null;if(view==='abrazo')renderAbrazo()};
 $('chatEnd').onclick=async()=>{if(!confirmBox('¿Terminar esta conversación? Ninguno de los dos podrá escribir más.'))return;await sb.rpc('close_chat',{rid:chatId});if(myReq&&myReq.id===chatId)myReq=null;loadMsgs()};
 $('chatBlock').onclick=async()=>{if(!confirmBox('¿Bloquear a esta persona? La conversación se cerrará y no volverán a coincidir.'))return;await sb.rpc('block_in_chat',{rid:chatId});if(myReq&&myReq.id===chatId)myReq=null;msg('Bloqueado.');loadMsgs()};
 $('chatRep').onclick=async()=>{const why=promptBox('¿Qué pasó? (opcional)\nAl reportar, los últimos mensajes se envían a moderación para revisarlos, y la conversación se cierra.');if(why===null)return;await sb.rpc('report_chat',{rid:chatId,why});if(myReq&&myReq.id===chatId)myReq=null;msg('Gracias. Un moderador lo revisará. 💙');loadMsgs()};
@@ -546,6 +584,7 @@ async function loadHelperAdmin(){
  B.innerHTML=(hl.length?hl.map(h=>`<div class="qi"><b>${esc(h.avatar)} ${esc(h.name)}</b> · ${h.status==='pendiente'?'⏳ pendiente':'⏸️ en pausa'} · ${h.days} días${h.reports?` · ⚠️ ${h.reports} reporte(s)`:''}<div class="row"><button class="send" data-hs="aprobado" data-u="${esc(h.user_id)}">Aprobar</button><button class="danger" data-hs="retirado" data-u="${esc(h.user_id)}">Quitar rol</button></div></div>`).join(''):'<p class="note">No hay solicitudes pendientes.</p>')
  +(rp.length?'<h3 style="margin:16px 4px 4px">Chats reportados</h3>'+rp.map(r=>`<div class="qi"><b>Reportado: ${esc(r.name||'—')}</b><br><span class="note">${esc(r.reason||'Sin motivo')}</span><div class="snap">${(r.snapshot||[]).map(m=>`<div><b>${m.de==='pide'?'Pide':'Acompaña'}:</b> ${esc(m.texto)}</div>`).join('')||'Sin mensajes'}</div><div class="row"><button class="linkish" data-rr="${r.id}">Marcar revisado</button></div></div>`).join(''):'');
 }
+$('closeL').onclick=()=>$('legal').classList.add('hide');$('openLegal').onclick=()=>$('legal').classList.remove('hide');
 $('hadmin').addEventListener('click',async e=>{const b=e.target.closest('[data-hs]');if(b){const {error}=await sb.rpc('admin_set_helper',{uid:b.dataset.u,new_status:b.dataset.hs});msg(error?'No se pudo.':'Hecho.');loadHelperAdmin();return}
  const r=e.target.closest('[data-rr]');if(r){await sb.rpc('admin_resolve_report',{report_id:Number(r.dataset.rr)});loadHelperAdmin()}});
 
@@ -576,9 +615,11 @@ let tmp={name:rnd(A1)+rnd(A2),av:rnd(AV)};
 function ob(step){const P=$('obPanel');$('onboard').classList.remove('hide');
  if(step===1)P.innerHTML=`<div class="hero">🫂</div><h3>Bienvenido a Te Abrazo</h3><p>Este es tu espacio seguro, anónimo y libre de juicios. Aquí no estás solo.</p><button class="big" id="ob1">Entrar al espacio</button>`;
  if(step===2)P.innerHTML=`<div class="hero" id="obAv">${tmp.av}</div><h3>Tu nombre aquí dentro</h3><p>No usamos tu nombre real. Elige un seudónimo o deja que te sugiramos uno.</p><input id="obName" maxlength="24" value="${esc(tmp.name)}"><p class="note" id="obErr" style="color:var(--red);font-weight:800;margin:6px 0 0"></p><div class="row" style="justify-content:center"><button class="hat" id="obDice">🎲 Sugerirme otro</button></div><button class="big" id="ob2">Confirmar mi seudónimo</button>`;
- if(step===3)P.innerHTML=`<div class="hero">🤝</div><h3>Nuestro compromiso</h3><ol><li>Esto es un espacio de escucha y desahogo. <b>No reemplaza la terapia ni la atención de emergencia.</b></li><li>Detrás de cada publicación hay una persona. Nos tratamos con respeto.</li><li>Solo se ve tu seudónimo, nunca tu nombre real.</li><li>Si estás en peligro, el botón <b>Ayuda ahora</b> siempre está arriba.</li></ol><button class="big" id="ob3">Acepto y entiendo</button>`;
+ if(step===3)P.innerHTML=`<div class="hero">🤝</div><h3>Nuestro compromiso</h3><ol><li>Esto es un espacio de escucha y desahogo. <b>No reemplaza la terapia ni la atención de emergencia.</b></li><li>Detrás de cada publicación hay una persona. Nos tratamos con respeto.</li><li>Solo se ve tu seudónimo, nunca tu nombre real.</li><li>Si estás en peligro, el botón <b>Ayuda ahora</b> siempre está arriba.</li><li>Te Abrazo es solo para personas de <b>18 años o más</b>.</li></ol><label class="agree"><input type="checkbox" id="obAgree"><span>Tengo 18 años o más y acepto los <button class="linkish" id="obLegal" type="button">Términos y el Aviso de privacidad</button>.</span></label><button class="big" id="ob3" disabled>Acepto y entiendo</button>`;
  const on=(id,f)=>{const el=$(id);if(el)el.onclick=f};
  on('ob1',()=>ob(2));
+ if($('obAgree'))$('obAgree').onchange=()=>{$('ob3').disabled=!$('obAgree').checked};
+ on('obLegal',e=>{e.preventDefault();$('legal').classList.remove('hide')});
  on('obDice',async()=>{let n;for(let i=0;i<6;i++){n=rnd(A1)+rnd(A2)+(i>2?Math.floor(Math.random()*90+10):'');const {data}=await sb.rpc('name_available',{n});if(data!==false)break}
   tmp={name:n,av:rnd(AV)};$('obName').value=tmp.name;$('obAv').textContent=tmp.av;$('obErr').textContent=''});
  on('ob2',async()=>{const v=$('obName').value.trim();if(v.length<2){$('obErr').textContent='Escribe al menos 2 letras.';return}
