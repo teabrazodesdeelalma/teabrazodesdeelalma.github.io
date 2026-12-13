@@ -132,6 +132,7 @@ h2{font-size:26px;line-height:1.1;margin:8px 4px 4px;text-wrap:balance}
   <div class="risk hide" id="vrisk">💙 Lo que escribiste suena muy duro. No tienes que cargarlo solo: puedes hablar <b>ahora</b> con alguien llamando o escribiendo al <b>988</b> (marca 2 para español). Si estás en peligro, llama al <b>911</b>. <button class="linkish" data-go="ayuda">Ver todas las líneas de ayuda</button></div>
   <button class="big" id="letgo" disabled>Soltar y borrar 🍃</button>
   <button class="big alt" id="share" disabled>Prefiero que alguien me lea 🫂</button>
+  <button class="big alt" data-go="abrazo" style="background:var(--blue2);color:var(--blue)">Necesito un abrazo: hablar en privado 💓</button>
   <p class="note" style="text-align:center;margin-top:6px">“Que alguien me lea” lo publica en el muro con tu seudónimo, y otros podrán abrazarte o responderte.</p>
 </section>
 
@@ -147,6 +148,44 @@ h2{font-size:26px;line-height:1.1;margin:8px 4px 4px;text-wrap:balance}
 .breath.in{transform:translate(-50%,-50%) scale(1.45)}
 .toast{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:#ffffffe6;color:#14213d;font-weight:800;font-size:14px;padding:8px 14px;border-radius:14px;z-index:3;white-space:nowrap}
 </style>
+
+<style>
+.hugbtn{width:100%;background:var(--coral);color:#fff;font-weight:900;font-size:20px;min-height:64px;border-radius:20px;margin-top:6px}
+.online{display:flex;align-items:center;gap:8px;justify-content:center;color:var(--mute);font-size:14px;font-weight:700;margin-top:8px}
+.dot{width:12px;height:12px;border-radius:50%;background:#9aa7c0;display:inline-block;flex:none}
+.dot.on{background:#22b35e;box-shadow:0 0 0 4px #22b35e33}
+.beat{display:inline-block;animation:beat 1.1s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.18)}}
+.reqcard{background:var(--coral2);border:2px solid var(--coral);border-radius:18px;padding:14px;margin:10px 0;display:flex;align-items:center;gap:12px;animation:glow 1.1s infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 #ff7a5955}50%{box-shadow:0 0 0 8px #ff7a5900}}
+.reqcard .t{flex:1}.reqcard .t small{display:block;color:var(--mute);font-weight:700}
+.offer{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin:8px 0}
+.offer .av{font-size:30px}.offer .t{flex:1}.offer small{display:block;color:var(--mute)}
+.switch{display:flex;align-items:center;gap:12px;width:100%;background:var(--blue2);border-radius:16px;padding:14px;font-weight:800;font-size:17px;text-align:left;color:var(--ink)}
+.chatrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin:8px 0;font-weight:800;color:var(--ink)}
+.chatrow .av{font-size:28px}.chatrow small{display:block;color:var(--mute);font-weight:600}
+.badge2{background:var(--coral);color:#fff;border-radius:10px;padding:2px 8px;font-size:12px;margin-left:auto}
+.alertbar{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:70;width:92%;max-width:440px;background:var(--coral);color:#fff;border-radius:18px;padding:14px;font-weight:900;font-size:17px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 30px #0005;animation:glow 1.1s infinite}
+.alertbar button{background:#fff;color:var(--coral);border-radius:12px;padding:8px 12px;font-weight:900;margin-left:auto}
+.chatp{display:flex;flex-direction:column;height:94vh}
+.msgs{flex:1;overflow-y:auto;padding:8px 2px;display:flex;flex-direction:column;gap:6px}
+.bub{max-width:82%;padding:9px 12px;border-radius:16px;font-size:16px;line-height:1.35;white-space:pre-wrap;word-wrap:break-word}
+.bub.me{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:4px}
+.bub.ot{align-self:flex-start;background:var(--blue2);color:var(--ink);border-bottom-left-radius:4px}
+.bub small{display:block;opacity:.7;font-size:11px;margin-top:2px}
+.chatin{display:flex;gap:8px;align-items:flex-end;margin-top:6px}
+.chatin textarea{flex:1;min-height:48px!important;max-height:140px;height:48px}
+.chatact{display:flex;gap:16px;justify-content:center;margin-top:6px;flex-wrap:wrap}
+.fld{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:12px;font-size:17px;margin-top:8px;color:var(--ink)}
+.snap{background:var(--bg);border-radius:12px;padding:8px;margin:8px 0;font-size:14px;max-height:220px;overflow-y:auto}
+</style>
+<section id="v-abrazo" class="hide">
+  <h2>Abrazos</h2>
+  <p class="lead">Pide que alguien te acompañe por chat, o acompaña tú a quien lo necesita.</p>
+  <div id="reqBox"></div>
+  <div id="chatList"></div>
+  <div id="helperBox"></div>
+</section>
 <section id="v-silencio" class="hide">
   <div class="night" id="night">
     <h2>El Club del Silencio</h2>
@@ -192,7 +231,7 @@ h2{font-size:26px;line-height:1.1;margin:8px 4px 4px;text-wrap:balance}
 .qi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px}
 .danger{background:var(--red);color:#fff;font-weight:800;border-radius:14px;padding:0 14px;font-size:14px}
 </style>
-<section id="v-moderar" class="hide"><h2>Moderación</h2><p class="lead">Publicaciones y comentarios reportados. Con 3 reportes se ocultan solos hasta que decidas.</p><div id="queue"></div></section>
+<section id="v-moderar" class="hide"><h2>Moderación</h2><p class="lead">Publicaciones y comentarios reportados. Con 3 reportes se ocultan solos hasta que decidas.</p><div id="queue"></div><h2 style="margin-top:24px">💓 Estoy aquí</h2><p class="lead">Solicitudes pendientes, personas en pausa y chats reportados.</p><div id="hadmin"></div></section>
 </main>
 <div class="msg hide" id="msg" role="status"></div>
 <button class="fab" id="fab">✍️ Escribir</button>
@@ -206,6 +245,7 @@ nav button.on{color:var(--blue)}
 <nav>
   <button data-go="muro" class="on"><span>🫂</span>Muro</button>
   <button data-go="soltar"><span>🍃</span>Soltar</button>
+  <button data-go="abrazo" id="navAbrazo"><span>💓</span>Abrazos</button>
   <button data-go="silencio"><span>🌙</span>Silencio</button>
   <button data-go="ayuda"><span>🆘</span>Ayuda</button>
   <button data-go="moderar" id="navMod" class="hide"><span>🛡️</span>Moderar</button>
@@ -245,6 +285,15 @@ nav button.on{color:var(--blue)}
   <p class="note" style="margin:0 0 8px">Tu seudónimo: <b id="who"></b></p>
   <div id="nlist"></div>
 </div></div>
+<div class="sheet hide" id="chat"><div class="panel chatp">
+  <h3><span id="chatWho"></span><button id="closeChat" aria-label="Cerrar">✕</button></h3>
+  <div id="msgs" class="msgs"></div>
+  <div id="chatEnded" class="alertcard hide">Esta conversación terminó. 💙 Gracias por estar aquí.</div>
+  <div class="chatin" id="chatInRow"><textarea id="chatIn" class="fld" maxlength="2000" placeholder="Escribe con calma…"></textarea><button class="send" id="chatSend">Enviar</button></div>
+  <div class="chatact"><button class="linkish" id="chatEnd">Terminar</button><button class="linkish" id="chatBlock">Bloquear</button><button class="linkish" id="chatRep" style="color:var(--red)">Reportar</button></div>
+  <p class="note" style="text-align:center;margin-top:4px">Solo texto. No compartas teléfonos, direcciones ni redes sociales.</p>
+</div></div>
+<div id="hugAlert" class="alertbar hide"><span class="beat" style="font-size:26px">💓</span><span id="hugAlertTx">Alguien necesita un abrazo</span><button id="hugAlertGo">Ver</button></div>
 <div class="sheet hide" id="onboard"><div class="panel ob" id="obPanel"></div></div>
 
 <script>
@@ -339,11 +388,11 @@ $('publish').onclick=async()=>{
 };
 
 /* Navegación */
-function go(v){view=v;$('compose').classList.add('hide');$('notif').classList.add('hide');['muro','soltar','silencio','ayuda','moderar'].forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));
+function go(v){view=v;$('compose').classList.add('hide');$('notif').classList.add('hide');['muro','soltar','abrazo','silencio','ayuda','moderar'].forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===v));$('fab').classList.toggle('hide',v!=='muro');
- if(v==='silencio')buildNight();if(v==='muro')loadFeed();if(v==='moderar')loadQueue();scrollTo(0,0)}
+ if(v==='silencio')buildNight();if(v==='muro')loadFeed();if(v==='moderar'){loadQueue();loadHelperAdmin()}if(v==='abrazo')renderAbrazo();scrollTo(0,0)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){go(b.dataset.go);if(b.id==='rulesLink')$('reglas').scrollIntoView()}});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){loadNotif();if(view==='muro')loadFeed()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){loadNotif();if(hs){pollChats();if(tHelper)pollHelper()}if(view==='muro')loadFeed()}});
 
 /* Panel de moderación (solo administradores) */
 let banAsk=null;
@@ -375,6 +424,130 @@ $('letgo').onclick=()=>{
   if(alive&&f<220)requestAnimationFrame(step);else{ctx.clearRect(0,0,W,H);ta.value='';ta.style.visibility='';box.classList.add('hide');$('after').classList.remove('hide');setTimeout(()=>{box.classList.remove('hide');$('after').classList.add('hide');$('vrisk').classList.add('hide')},6000)}};
  requestAnimationFrame(step);
 };
+
+
+/* ===== Abrazos: "Necesito un abrazo", "Estoy aquí" y chat privado ===== */
+const HOME=location.origin+location.pathname;
+let hs=null,myReq=null,chats=[],hReqs=[],seenReq=new Set(S.get('seenReq',[])),knownChats=new Set(),tHelper=null,tReq=null,tChats=null,tChat=null,chatId=null,chatLast=0,actx=null,firstChats=true;
+const rpcErr=e=>{const m=(e&&e.message)||'';return /FALTA_CORREO/.test(m)?'Primero confirma tu correo.':/BLOQUEADO/.test(m)?'Tu cuenta está bloqueada.':/YA_ACOMPANADO/.test(m)?'Esa persona ya está acompañada. 💙':/NO_DISPONIBLE/.test(m)?'Esa persona ya no está disponible. Elige otra.':/NO_AUTORIZADO/.test(m)?'No tienes permiso para esto.':'Algo falló. Intenta de nuevo.'};
+function heartbeat(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();[0,.28].forEach(d=>{const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime+d;o.frequency.value=d?520:620;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+.22);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.25)})}catch(e){}try{navigator.vibrate&&navigator.vibrate([120,120,120,400,120,120,120])}catch(e){}}
+function hugAlert(tx,act){if(view==='abrazo'||!$('chat').classList.contains('hide')){heartbeat();return}$('hugAlertTx').textContent=tx;$('hugAlert').classList.remove('hide');$('hugAlertGo').onclick=()=>{$('hugAlert').classList.add('hide');act()};heartbeat();clearTimeout($('hugAlert')._t);$('hugAlert')._t=setTimeout(()=>$('hugAlert').classList.add('hide'),20000)}
+const hAgo=t=>{const m=Math.max(0,Math.round((Date.now()-new Date(t))/60000));return m<1?'ahora mismo':m===1?'hace 1 minuto':`hace ${m} minutos`};
+
+async function startAbrazos(){
+ const {data}=await sb.rpc('helper_state');hs=data||{};
+ const {data:r}=await sb.rpc('my_request');myReq=r;
+ pollChats();clearInterval(tChats);tChats=setInterval(pollChats,10000);
+ if(myReq&&myReq.status==='abierto')watchReq();
+ setHelperPolling();
+}
+function setHelperPolling(){clearInterval(tHelper);tHelper=null;if(hs&&hs.status==='aprobado'&&hs.available){pollHelper();tHelper=setInterval(pollHelper,8000)}}
+async function pollHelper(){
+ const {data}=await sb.rpc('helper_poll');hReqs=data||[];
+ const fresh=hReqs.filter(r=>!seenReq.has(r.id)&&!r.offered);
+ if(fresh.length){fresh.forEach(r=>seenReq.add(r.id));S.set('seenReq',[...seenReq].slice(-200));hugAlert(fresh.length>1?`${fresh.length} personas necesitan un abrazo`:'Alguien necesita un abrazo',()=>go('abrazo'))}
+ $('navAbrazo').querySelector('span').className=hReqs.some(r=>!r.offered)?'beat':'';
+ if(view==='abrazo')renderHelper();
+}
+async function pollChats(){
+ const {data}=await sb.rpc('my_chats');chats=data||[];
+ chats.forEach(c=>{if(!knownChats.has(c.id)){knownChats.add(c.id);if(!firstChats&&c.role==='acompano')hugAlert('¡Te eligieron para acompañar! 💓',()=>openChat(c.id))}});
+ firstChats=false;
+ if(myReq&&myReq.status==='abierto'&&chats.some(c=>c.id===myReq.id)){myReq.status='acompanado';clearInterval(tReq);openChat(myReq.id)}
+ if(view==='abrazo')renderChats();
+}
+
+/* --- Quien pide el abrazo --- */
+async function renderAbrazo(){if(!hs)await startAbrazos();renderReq();renderChats();renderHelper()}
+async function renderReq(){
+ const B=$('reqBox');
+ if(myReq&&myReq.status==='abierto'){
+  const {data:offers}=await sb.rpc('list_offers',{rid:myReq.id});const mins=(Date.now()-new Date(myReq.created_at))/60000;
+  B.innerHTML=`<div class="card" style="text-align:center"><div class="beat" style="font-size:48px">💓</div><b>Tu pedido de abrazo está latiendo</b><p class="note">Las personas de “Estoy aquí” ya lo están viendo. Cuando alguien quiera acompañarte, aparecerá aquí y tú eliges.</p>
+  ${(offers||[]).map(o=>`<div class="offer"><span class="av">${esc(o.avatar)}</span><div class="t"><b>${esc(o.name)}</b><small>En Te Abrazo hace ${o.days} días · ha acompañado ${o.helps} ${o.helps===1?'vez':'veces'}</small></div><button class="send" data-acc="${esc(o.helper_id)}">Aceptar</button></div>`).join('')||'<p class="note">Esperando… 🫂</p>'}
+  ${mins>=10&&!(offers||[]).length?`<div class="alertcard">💙 Gracias por esperar. Ahora mismo no hay nadie libre, pero no tienes que quedarte solo: puedes llamar o escribir al <b>988</b> (marca 2 para español), gratis y a cualquier hora. <button class="linkish" data-go="ayuda">Ver líneas de ayuda</button></div>`:''}
+  <button class="linkish" id="cancelReq" style="margin-top:10px">Cancelar pedido</button></div>`;return}
+ const {data:n}=await sb.rpc('helpers_online');
+ B.innerHTML=`<button class="hugbtn" id="needHug">Necesito un abrazo 🫂</button><div class="online"><span class="dot ${n?'on':''}"></span>${n?`${n} ${n===1?'persona disponible':'personas disponibles'} para escucharte`:'Ahora mismo no hay nadie conectado, pero tu pedido queda latiendo'}</div><p class="note" style="text-align:center">Nadie ve tu pedido en el muro. Solo las personas de “Estoy aquí” saben que alguien quiere conversar, y tú eliges con quién.</p>`;
+}
+function watchReq(){clearInterval(tReq);tReq=setInterval(async()=>{const {data}=await sb.rpc('my_request');myReq=data;if(!myReq){clearInterval(tReq);if(view==='abrazo')renderReq();return}if(myReq.status==='acompanado'){clearInterval(tReq);await pollChats();openChat(myReq.id);return}if(view==='abrazo')renderReq()},5000)}
+$('reqBox').addEventListener('click',async e=>{
+ if(e.target.id==='needHug'){e.target.disabled=true;heartbeatUnlock();const {data,error}=await sb.rpc('create_request');if(error){msg(rpcErr(error));e.target.disabled=false;return}const {data:r}=await sb.rpc('my_request');myReq=r;renderReq();watchReq();return}
+ if(e.target.id==='cancelReq'){await sb.rpc('cancel_request',{rid:myReq.id});myReq=null;clearInterval(tReq);renderReq();return}
+ const a=e.target.closest('[data-acc]');if(a){a.disabled=true;const {error}=await sb.rpc('accept_offer',{rid:myReq.id,hid:a.dataset.acc});if(error){msg(rpcErr(error));renderReq();return}myReq.status='acompanado';clearInterval(tReq);await pollChats();openChat(myReq.id)}
+});
+function heartbeatUnlock(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}}
+
+/* --- Mis chats --- */
+function renderChats(){
+ const unread=c=>c.last_id&&c.last_id>S.get('read_'+c.id,0);
+ $('chatList').innerHTML=chats.length?`<h3 style="margin:18px 4px 4px">💬 Tus conversaciones</h3>`+chats.map(c=>`<button class="chatrow" data-chat="${c.id}"><span class="av">${esc(c.avatar)}</span><span><b>${esc(c.name)}</b><small>${c.role==='pido'?'Te está acompañando':'Estás acompañando'}</small></span>${unread(c)?'<span class="badge2">Nuevo</span>':''}</button>`).join(''):'';
+ const any=chats.some(unread);const sp=$('navAbrazo').querySelector('span');if(any&&!sp.className)sp.className='beat';
+}
+$('chatList').addEventListener('click',e=>{const b=e.target.closest('[data-chat]');if(b)openChat(Number(b.dataset.chat))});
+
+/* --- Estoy aquí --- */
+async function renderHelper(){
+ const B=$('helperBox');if(!hs){B.innerHTML='';return}
+ const head=`<h3 style="margin:22px 4px 4px">🤝 Estoy aquí</h3>`;
+ if(!hs.status){
+  if(!hs.email){B.innerHTML=head+`<div class="card"><b>¿Quieres acompañar a otros?</b><p class="note" style="margin:6px 0">Las personas de “Estoy aquí” atienden pedidos de abrazo por chat privado. Para cuidar a todos, primero confirmas tu correo. Nadie lo ve: en la app sigues siendo <b>${esc(me.name)}</b>.</p>
+   ${hs.pending_email?`<div class="alertcard">📩 Te enviamos un enlace a <b>${esc(hs.pending_email)}</b>. Ábrelo en este mismo teléfono para confirmarlo.</div>`:''}
+   <input class="fld" id="hEmail" type="email" inputmode="email" autocomplete="email" placeholder="tu@correo.com"><button class="big" id="hEmailBtn">Confirmar mi correo</button>
+   <p class="note" style="margin-top:10px">¿Ya eras de “Estoy aquí” en otro teléfono? <button class="linkish" id="hLogin">Entrar con mi correo</button></p></div>`;return}
+  B.innerHTML=head+`<div class="card"><b>Tu correo está confirmado ✅</b><p class="note" style="margin:6px 0">Al tocar el botón aceptas acompañar con respeto: escuchar sin juzgar, no dar consejos médicos y nunca pedir datos personales.</p><button class="big" id="hBecome">Quiero ser de “Estoy aquí” 🤝</button></div>`;return}
+ if(hs.status==='pendiente'){B.innerHTML=head+`<div class="card"><b>⏳ Tu solicitud está en camino</b><p class="note" style="margin:6px 0">Para cuidar a quienes piden ayuda, las cuentas con menos de 7 días esperan un poco o la aprobación de un moderador. Llevas ${hs.days} ${hs.days===1?'día':'días'} en Te Abrazo.</p></div>`;return}
+ if(hs.status==='pausado'||hs.status==='retirado'){B.innerHTML=head+`<div class="card"><b>⏸️ Tu rol está en pausa</b><p class="note" style="margin:6px 0">Un moderador lo está revisando. Mientras tanto puedes seguir usando la app normalmente.</p></div>`;return}
+ const list=hs.available?(hReqs.length?hReqs.map(r=>`<div class="reqcard"><span class="beat" style="font-size:30px">💓</span><div class="t"><b>Alguien necesita un abrazo</b><small>${hAgo(r.created_at)}</small></div>${r.offered?'<span class="note" style="margin:0">Te ofreciste ✓</span>':`<button class="send" data-offer="${r.id}">Quiero abrazarte</button>`}</div>`).join(''):'<p class="note" style="text-align:center">No hay pedidos ahora. Si llega uno, te avisamos con un latido 💓 (mantén la app abierta).</p>'):'';
+ B.innerHTML=head+`<button class="switch" id="hToggle"><span class="dot ${hs.available?'on':''}"></span>${hs.available?'Estoy disponible para escuchar':'No disponible · toca para conectarte'}</button>${list}`;
+}
+$('helperBox').addEventListener('click',async e=>{
+ const t=e.target;
+ if(t.id==='hEmailBtn'||t.id==='hLogin'){const v=$('hEmail').value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){msg('Escribe un correo válido.');return}t.disabled=true;
+  const r=t.id==='hLogin'?await sb.auth.signInWithOtp({email:v,options:{shouldCreateUser:false,emailRedirectTo:HOME}}):await sb.auth.updateUser({email:v},{emailRedirectTo:HOME});
+  t.disabled=false;if(r.error){msg(/already|registered|exists/i.test(r.error.message)?'Ese correo ya está registrado. Usa “Entrar con mi correo”.':/Signups not allowed|not found|Invalid login/i.test(r.error.message)?'No encontramos una cuenta con ese correo.':'No se pudo enviar el correo. Intenta en un rato.');return}
+  msg('📩 Revisa tu correo y abre el enlace en este teléfono.');if(t.id==='hEmailBtn'){hs.pending_email=v;renderHelper()}return}
+ if(t.id==='hBecome'){t.disabled=true;const {data,error}=await sb.rpc('become_helper');if(error){msg(rpcErr(error));t.disabled=false;return}hs=data;renderHelper();return}
+ const tg=t.closest('#hToggle');if(tg){heartbeatUnlock();const on=!hs.available;const {error}=await sb.rpc('set_available',{on_:on});if(error){msg(rpcErr(error));return}hs.available=on;if(on)heartbeat();setHelperPolling();renderHelper();return}
+ const o=t.closest('[data-offer]');if(o){o.disabled=true;const {error}=await sb.rpc('offer_hug',{rid:Number(o.dataset.offer)});if(error){msg(rpcErr(error));pollHelper();return}msg('💓 Listo. Si te elige, te avisamos para abrir el chat.');pollHelper()}
+});
+
+/* --- Chat privado --- */
+async function openChat(id){
+ chatId=id;chatLast=0;$('msgs').innerHTML='';$('chatEnded').classList.add('hide');$('chatInRow').classList.remove('hide');
+ const c=chats.find(x=>x.id===id);$('chatWho').textContent=c?`${c.avatar} ${c.name}`:'Chat';
+ $('chat').classList.remove('hide');await loadMsgs();clearInterval(tChat);tChat=setInterval(loadMsgs,3000);$('chatIn').focus();
+}
+async function loadMsgs(){
+ if(!chatId)return;const {data,error}=await sb.from('chat_messages').select('id,sender_id,body,created_at').eq('request_id',chatId).gt('id',chatLast).order('id');
+ if(error)return;if(data.length){const box=$('msgs'),near=box.scrollHeight-box.scrollTop-box.clientHeight<80||!chatLast;
+  box.insertAdjacentHTML('beforeend',data.map(m=>`<div class="bub ${m.sender_id===me.id?'me':'ot'}">${esc(m.body)}<small>${new Date(m.created_at).toLocaleTimeString('es',{hour:'numeric',minute:'2-digit'})}</small></div>`).join(''));
+  if(chatLast&&data.some(m=>m.sender_id!==me.id))heartbeat();chatLast=data[data.length-1].id;S.set('read_'+chatId,chatLast);if(near)box.scrollTop=box.scrollHeight}
+ if(!chatLast&&!data.length)$('msgs').innerHTML=`<p class="note" style="text-align:center">💓 Ya están conectados. Saluda con calma; no hay prisa.</p>`;
+ const {data:cs}=await sb.rpc('my_chats');chats=cs||[];if(!chats.some(x=>x.id===chatId)){$('chatEnded').classList.remove('hide');$('chatInRow').classList.add('hide');clearInterval(tChat)}
+}
+async function sendChat(){const v=$('chatIn').value.trim();if(!v)return;
+ if(/(\+?\d[\d\s().-]{7,}\d)|@\w|whats ?app|instagram|facebook|telegram|tik ?tok/i.test(v)){msg('Por seguridad, no compartas teléfonos ni redes sociales aquí. 💙');return}
+ $('chatSend').disabled=true;const {error}=await sb.from('chat_messages').insert({request_id:chatId,body:v});$('chatSend').disabled=false;
+ if(error){msg(lim(error)?'Vas muy rápido. Espera un momento.':'No se pudo enviar. ¿Terminó la conversación?');loadMsgs();return}$('chatIn').value='';loadMsgs()}
+$('chatSend').onclick=sendChat;
+$('chatIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat()}});
+$('closeChat').onclick=()=>{$('chat').classList.add('hide');clearInterval(tChat);chatId=null;if(view==='abrazo')renderAbrazo()};
+$('chatEnd').onclick=async()=>{if(!confirmBox('¿Terminar esta conversación? Ninguno de los dos podrá escribir más.'))return;await sb.rpc('close_chat',{rid:chatId});if(myReq&&myReq.id===chatId)myReq=null;loadMsgs()};
+$('chatBlock').onclick=async()=>{if(!confirmBox('¿Bloquear a esta persona? La conversación se cerrará y no volverán a coincidir.'))return;await sb.rpc('block_in_chat',{rid:chatId});if(myReq&&myReq.id===chatId)myReq=null;msg('Bloqueado.');loadMsgs()};
+$('chatRep').onclick=async()=>{const why=promptBox('¿Qué pasó? (opcional)\nAl reportar, los últimos mensajes se envían a moderación para revisarlos, y la conversación se cierra.');if(why===null)return;await sb.rpc('report_chat',{rid:chatId,why});if(myReq&&myReq.id===chatId)myReq=null;msg('Gracias. Un moderador lo revisará. 💙');loadMsgs()};
+function confirmBox(t){return window.confirm(t)}
+function promptBox(t){return window.prompt(t,'')}
+
+/* --- Moderación de "Estoy aquí" --- */
+async function loadHelperAdmin(){
+ const {data,error}=await sb.rpc('admin_helpers');const B=$('hadmin');if(error){B.innerHTML='<p class="empty">No se pudo cargar.</p>';return}
+ const hl=data.helpers||[],rp=data.reports||[];
+ B.innerHTML=(hl.length?hl.map(h=>`<div class="qi"><b>${esc(h.avatar)} ${esc(h.name)}</b> · ${h.status==='pendiente'?'⏳ pendiente':'⏸️ en pausa'} · ${h.days} días${h.reports?` · ⚠️ ${h.reports} reporte(s)`:''}<div class="row"><button class="send" data-hs="aprobado" data-u="${esc(h.user_id)}">Aprobar</button><button class="danger" data-hs="retirado" data-u="${esc(h.user_id)}">Quitar rol</button></div></div>`).join(''):'<p class="note">No hay solicitudes pendientes.</p>')
+ +(rp.length?'<h3 style="margin:16px 4px 4px">Chats reportados</h3>'+rp.map(r=>`<div class="qi"><b>Reportado: ${esc(r.name||'—')}</b><br><span class="note">${esc(r.reason||'Sin motivo')}</span><div class="snap">${(r.snapshot||[]).map(m=>`<div><b>${m.de==='pide'?'Pide':'Acompaña'}:</b> ${esc(m.texto)}</div>`).join('')||'Sin mensajes'}</div><div class="row"><button class="linkish" data-rr="${r.id}">Marcar revisado</button></div></div>`).join(''):'');
+}
+$('hadmin').addEventListener('click',async e=>{const b=e.target.closest('[data-hs]');if(b){const {error}=await sb.rpc('admin_set_helper',{uid:b.dataset.u,new_status:b.dataset.hs});msg(error?'No se pudo.':'Hecho.');loadHelperAdmin();return}
+ const r=e.target.closest('[data-rr]');if(r){await sb.rpc('admin_resolve_report',{report_id:Number(r.dataset.rr)});loadHelperAdmin()}});
 
 /* Club del Silencio */
 let built=false,bt=null;
@@ -504,7 +677,7 @@ async function boot(){
  $('who').textContent=me.avatar+' '+me.name;
  if(me.banned){$('fab').classList.add('hide');msg('Tu cuenta fue bloqueada por no respetar las reglas.')}
  const {data:adm}=await sb.rpc('is_admin');isAdmin=!!adm;$('navMod').classList.toggle('hide',!isAdmin);
- dailyQuote();renderFilters();loadFeed();loadMoods();loadNotif();
+ dailyQuote();renderFilters();loadFeed();loadMoods();loadNotif();startAbrazos();
 }
 dailyQuote();boot();
 }
