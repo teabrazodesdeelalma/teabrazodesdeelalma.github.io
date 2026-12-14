@@ -1,0 +1,15 @@
+{
+  "name": "Te Abrazo",
+  "short_name": "Te Abrazo",
+  "description": "Un espacio anónimo para soltar lo que sientes y encontrar quien te escuche.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eef2f8",
+  "theme_color": "#2952a3",
+  "lang": "es",
+  "icons": [
+    { "src": "icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
