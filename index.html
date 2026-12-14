@@ -468,7 +468,7 @@ $('letgo').onclick=()=>{
 
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 /* ===== Donaciones (enlace de Ko-fi: pegar entre las comillas cuando exista) ===== */
-const DONAR_URL='';
+const DONAR_URL='https://ko-fi.com/teabrazo';
 if(!DONAR_URL){$('donBtn').textContent='Donaciones: muy pronto 💛';$('donBtn').disabled=true}
 $('donBtn').onclick=()=>{if(DONAR_URL)window.open(DONAR_URL,'_blank','noopener')};
 
