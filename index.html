@@ -149,6 +149,8 @@ h2{font-size:26px;line-height:1.1;margin:8px 4px 4px;text-wrap:balance}
 .star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.5}
 .light{position:absolute;width:18px;height:18px;border-radius:50%;background:radial-gradient(#fff6d6,#ffc46b88 60%,transparent 70%);animation:tw 3s ease-in-out infinite;min-height:0;padding:0;z-index:2}
 .light.me{background:radial-gradient(#fff,#ff9b7a 55%,transparent 70%);width:24px;height:24px}
+.light.hug{animation:hugglow 1.6s ease-out 1}
+@keyframes hugglow{0%{transform:scale(1);box-shadow:0 0 0 0 #ffd27a}40%{transform:scale(2.6);box-shadow:0 0 40px 18px #ffd27a99}100%{transform:scale(1);box-shadow:0 0 0 0 #ffd27a00}}
 @keyframes tw{50%{opacity:.45;transform:scale(.8)}}
 .breath{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);width:150px;height:150px;border-radius:50%;background:#ffffff14;border:2px solid #ffffff55;display:grid;place-items:center;text-align:center;font-weight:800;transition:transform 4s ease-in-out;z-index:1}
 .breath.in{transform:translate(-50%,-50%) scale(1.45)}
@@ -195,11 +197,11 @@ h2{font-size:26px;line-height:1.1;margin:8px 4px 4px;text-wrap:balance}
 <section id="v-silencio" class="hide">
   <div class="night" id="night">
     <h2>El Club del Silencio</h2>
-    <p class="lead">Acompáñame a estar solo. Aquí no se escribe: solo se está. Toca una luz para mandar un abrazo silencioso.</p>
+    <p class="lead">Acompáñame a estar solo. Aquí no se escribe: solo se está. Cada luz es una persona que está aquí ahora. Toca una para mandarle un abrazo silencioso.</p>
+    <p class="lead" id="silCount" style="font-weight:800;margin-top:6px"></p>
     <div class="breath" id="breath">Toca para<br>respirar</div>
     <div class="toast hide" id="toast"></div>
   </div>
-  <p class="note">Las luces ajenas son de demostración. En la versión con servidor serán personas conectadas de verdad.</p>
 </section>
 
 <style>
@@ -429,7 +431,7 @@ $('publish').onclick=async()=>{
 /* Navegación */
 function go(v){view=v;$('compose').classList.add('hide');$('notif').classList.add('hide');['muro','soltar','abrazo','silencio','ayuda','moderar'].forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===v));$('fab').classList.toggle('hide',v!=='muro');
- if(v==='silencio')buildNight();if(v==='muro')loadFeed();if(v==='moderar'){loadQueue();loadHelperAdmin();loadMods()}if(v==='abrazo')renderAbrazo();scrollTo(0,0)}
+ if(v==='silencio')buildNight();else leaveSilencio();if(v==='muro')loadFeed();if(v==='moderar'){loadQueue();loadHelperAdmin();loadMods()}if(v==='abrazo')renderAbrazo();scrollTo(0,0)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){go(b.dataset.go);if(b.id==='rulesLink')$('reglas').scrollIntoView()}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){loadNotif();if(hs){pollChats();if(tHelper)pollHelper()}if(view==='muro')loadFeed()}});
 
@@ -617,16 +619,32 @@ $('closeL').onclick=()=>$('legal').classList.add('hide');$('openLegal').onclick=
 $('hadmin').addEventListener('click',async e=>{const b=e.target.closest('[data-hs]');if(b){const {error}=await sb.rpc('admin_set_helper',{uid:b.dataset.u,new_status:b.dataset.hs});msg(error?'No se pudo.':'Hecho.');loadHelperAdmin();return}
  const r=e.target.closest('[data-rr]');if(r){await sb.rpc('admin_resolve_report',{report_id:Number(r.dataset.rr)});loadHelperAdmin()}});
 
-/* Club del Silencio */
-let built=false,bt=null;
-function buildNight(){if(built)return;built=true;const n=$('night');let h='';
+/* Club del Silencio: luces de personas conectadas de verdad (presencia en vivo) */
+let built=false,bt=null,silCh=null,silPeople={},lastHug={};
+function hashPos(id){let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))>>>0;return{x:8+(h%840)/10,y:42+((h>>10)%380)/10,d:(h%5)*.4}}
+function silToast(tx){const t=$('toast');t.textContent=tx;t.classList.remove('hide');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.add('hide'),3000)}
+function renderSilLights(){const n=$('night');n.querySelectorAll('.light:not(.me)').forEach(e=>e.remove());
+ const others=Object.entries(silPeople).filter(([id])=>!me||id!==me.id);
+ others.forEach(([id,p])=>{const q=hashPos(id);n.insertAdjacentHTML('beforeend',`<button class="light" aria-label="Luz de ${esc(p.name)}" data-id="${esc(id)}" data-n="${esc(p.name)}" style="left:${q.x}%;top:${Math.min(q.y,80)}%;animation-delay:${q.d}s"></button>`)});
+ $('silCount').textContent=others.length?(others.length===1?'Hay 1 persona aquí contigo, en silencio. ✨':`Hay ${others.length} personas aquí contigo, en silencio. ✨`):'Ahora estás tú solo aquí. Respira; alguien llegará. 🌙'}
+function joinSilencio(){if(silCh||!me)return;try{
+ silCh=sb.channel('club-silencio',{config:{presence:{key:me.id},broadcast:{self:false}}});
+ silCh.on('presence',{event:'sync'},()=>{const st=silCh.presenceState();silPeople={};Object.entries(st).forEach(([id,arr])=>{if(arr&&arr[0])silPeople[id]=arr[0]});renderSilLights()})
+  .on('broadcast',{event:'abrazo'},({payload})=>{if(!payload||payload.to!==me.id)return;const l=document.querySelector('#night .light.me');if(l){l.classList.remove('hug');void l.offsetWidth;l.classList.add('hug')}silToast('Alguien te mandó un abrazo silencioso 🫂');try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}})
+  .subscribe(st=>{if(st==='SUBSCRIBED')silCh.track({name:me.name,avatar:me.avatar||''})})
+ }catch(e){silCh=null;renderSilLights()}}
+function leaveSilencio(){if(!silCh)return;try{silCh.untrack();sb.removeChannel(silCh)}catch(e){}silCh=null;silPeople={}}
+function buildNight(){joinSilencio();if(built){renderSilLights();return}built=true;const n=$('night');let h='';
  for(let i=0;i<50;i++)h+=`<i class="star" style="left:${Math.random()*100}%;top:${Math.random()*100}%"></i>`;
- const names=['LuzDeEnero','MarCalmo','RobleSilencioso','NubeTibia','FaroSereno','BrisaPaciente','RíoClaro'];
- names.forEach((nm,i)=>h+=`<button class="light" aria-label="Luz de ${nm}" data-n="${nm}" style="left:${8+Math.random()*84}%;top:${30+Math.random()*60}%;animation-delay:${i*.4}s"></button>`);
  h+=`<button class="light me" aria-label="Tu luz" data-n="me" style="left:50%;top:86%"></button>`;
- n.insertAdjacentHTML('beforeend',h);
- n.onclick=e=>{const l=e.target.closest('.light');if(!l)return;const t=$('toast');t.textContent=l.dataset.n==='me'?`Esta es tu luz, ${me?me.name:''}. Estás aquí. ✨`:`Le enviaste un abrazo silencioso a ${l.dataset.n} 🫂`;t.classList.remove('hide');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.add('hide'),2500)};
+ n.insertAdjacentHTML('beforeend',h);renderSilLights();
+ n.onclick=e=>{const l=e.target.closest('.light');if(!l)return;
+  if(l.dataset.n==='me'){silToast(`Esta es tu luz, ${me?me.name:''}. Estás aquí. ✨`);return}
+  const id=l.dataset.id,now=Date.now();if(lastHug[id]&&now-lastHug[id]<5000){silToast('Ya le llegó tu abrazo. 💛');return}lastHug[id]=now;
+  try{silCh&&silCh.send({type:'broadcast',event:'abrazo',payload:{to:id}})}catch(e){}
+  l.classList.remove('hug');void l.offsetWidth;l.classList.add('hug');silToast(`Le enviaste un abrazo silencioso a ${l.dataset.n} 🫂`)};
 }
+document.addEventListener('visibilitychange',()=>{if(document.hidden)leaveSilencio();else if(view==='silencio')joinSilencio()});
 $('breath').onclick=()=>{const b=$('breath');if(bt){clearInterval(bt);bt=null;b.classList.remove('in');b.innerHTML='Toca para<br>respirar';return}
  const ph=[['Inhala',true],['Sostén',true],['Exhala',false],['Sostén',false]];let i=0;const tick=()=>{b.textContent=ph[i][0];b.classList.toggle('in',ph[i][1]);i=(i+1)%4};tick();bt=setInterval(tick,4000)};
 
