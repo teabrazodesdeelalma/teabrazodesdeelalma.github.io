@@ -1,0 +1,106 @@
+FICHA DE GOOGLE PLAY — TE ABRAZO
+(Copia y pega cada parte en Play Console)
+
+==================================================
+1) DATOS PRINCIPALES  (Crecer > Presencia en la tienda > Ficha principal)
+==================================================
+
+Nombre de la app (máx. 30):
+Te Abrazo
+
+Descripción breve (máx. 80):
+Un espacio anónimo para soltar lo que sientes y recibir un abrazo. 🫂
+
+Descripción completa (máx. 4000):
+Te Abrazo es una comunidad anónima de apoyo emocional en español. Un lugar seguro para soltar lo que llevas dentro, recibir abrazos y encontrar a alguien que te escuche, sin juicios.
+
+🫂 MURO DE ABRAZOS
+Escribe con un seudónimo lo que sientes. Otras personas pueden darte un abrazo 🫂 o responderte con cariño. Nadie sabe quién eres.
+
+🎩 EL SOMBRERO DE PREGUNTAS
+¿No sabes qué escribir? Saca una de 500 preguntas para reflexionar: gratitud, recuerdos, sueños, personas que quieres y más.
+
+😊 ¿CÓMO TE SIENTES HOY?
+Marca tu ánimo una vez al día y mira tu semana. El fondo de la app te acompaña con paisajes según cómo te sientas. Solo tú lo ves.
+
+🍃 SOLTAR
+Escribe lo que te pesa y déjalo ir: se deshace en polvo y no se guarda en ningún lado.
+
+💓 NECESITO UN ABRAZO
+Si quieres hablar con alguien, toca “Necesito un abrazo”. Personas voluntarias de “Estoy aquí” reciben un aviso y tú eliges con quién conversar en un chat privado, solo de texto.
+
+🌙 SALA DE SILENCIO Y CITA DEL DÍA
+Un rincón de calma y una frase distinta cada día del año para empezar con esperanza.
+
+🛡️ UN ESPACIO CUIDADO
+Moderación activa, opción de reportar y bloquear, y reglas claras de respeto. Sin anuncios y sin venta de datos.
+
+IMPORTANTE: Te Abrazo es un espacio de escucha entre personas. No es un servicio médico, de terapia ni de emergencias. Si estás en peligro, llama al 911. Si piensas en hacerte daño, llama o escribe al 988 (marca 2 para español). Solo para mayores de 18 años.
+
+Aquí no estás solo. 🫂
+
+Gráficos que pide Google:
+- Ícono de la app 512x512: icono-512.png (el coral con 🫂)
+- Gráfico de funciones 1024x500: lo preparo cuando me digas
+- Capturas de teléfono: entre 2 y 8 (te digo cómo sacarlas abajo)
+
+==================================================
+2) CONFIGURACIÓN DE LA TIENDA
+==================================================
+Categoría: Social   (alternativa: Estilo de vida)
+Etiquetas: comunidad, apoyo, bienestar
+Correo de contacto: teabrazodesdeelalma2026@gmail.com
+Sitio web: https://teabrazodesdeelalma.github.io/
+
+==================================================
+3) CONTENIDO DE LA APP  (Política > Contenido de la app)
+==================================================
+
+Política de privacidad (URL):
+https://teabrazodesdeelalma.github.io/privacidad.html
+
+Acceso a la app:
+"Toda la funcionalidad está disponible sin credenciales especiales. Al abrir la app, el usuario elige un seudónimo y entra. La sección Moderar es solo para administradores."
+
+Anuncios: No, mi app no contiene anuncios.
+
+Público objetivo y contenido: solo 18 años o más. Marca que la app NO está dirigida a niños.
+
+Clasificación de contenido (cuestionario):
+- Categoría: Social o comunicación
+- ¿Los usuarios pueden interactuar o intercambiar contenido? SÍ
+- ¿Hay moderación de contenido? SÍ (reportes, ocultado automático con 3 reportes, moderadores)
+- ¿Los usuarios pueden bloquear o reportar a otros? SÍ
+- ¿Comparte la ubicación del usuario? NO
+- ¿Compras digitales dentro de la app? NO
+- Violencia, contenido sexual, lenguaje vulgar, drogas, apuestas: NO
+  (Los usuarios pueden escribir sobre temas difíciles; las reglas prohíben contenido dañino.)
+
+Seguridad de los datos:
+- ¿Recopila o comparte datos? Recopila: SÍ. Comparte con terceros: NO.
+- ¿Están cifrados en tránsito? SÍ (HTTPS)
+- ¿El usuario puede pedir que se borren? SÍ (por correo)
+Datos recopilados:
+  • Información personal > Dirección de correo: opcional, solo para "Estoy aquí" y entrar desde otro teléfono. Uso: gestión de la cuenta.
+  • Mensajes > Otros mensajes en la app: chats privados. Uso: funcionalidad de la app.
+  • Fotos y videos: NO.
+  • Contenido generado por el usuario > Otro: publicaciones, comentarios, ánimo diario. Uso: funcionalidad de la app.
+  • Identificadores > ID de usuario: identificador anónimo de la cuenta. Uso: funcionalidad de la app.
+  • Ubicación, contactos, finanzas: NO.
+
+App de noticias: No.   App de gobierno: No.   Funciones financieras: Ninguna.
+
+Apps de salud: VER NOTA. Declarar con honestidad. Te Abrazo incluye apoyo emocional entre personas y una sección de adicciones, que corresponden a "Salud mental y conductual". Si Google pide cuenta de organización, hay que cambiar el tipo de cuenta.
+
+==================================================
+4) CÓMO SACAR LAS CAPTURAS
+==================================================
+Con la app abierta en tu teléfono Android (la del .apk o desde Chrome):
+1. Muro con publicaciones
+2. ¿Cómo te sientes hoy? con fondo de girasoles
+3. El sombrero con una pregunta
+4. Soltar
+5. Abrazos ("Necesito un abrazo" / "Estoy aquí")
+6. Cita del día
+Captura: botón de encendido + bajar volumen al mismo tiempo.
+Antes de capturar, revisa que no se vean nombres reales ni datos personales.
