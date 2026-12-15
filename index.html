@@ -469,6 +469,9 @@ $('letgo').onclick=()=>{
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 /* ===== Donaciones (enlace de Ko-fi: pegar entre las comillas cuando exista) ===== */
 const DONAR_URL='https://ko-fi.com/teabrazo';
+/* En la app de Google Play (Android) no se muestran donaciones externas, por las reglas de pagos de Google */
+const EN_PLAY=(()=>{try{if(/[?&]twa=1/.test(location.search)||document.referrer.startsWith('android-app://'))localStorage.setItem('enPlay','1');return localStorage.getItem('enPlay')==='1'}catch(e){return document.referrer.startsWith('android-app://')}})();
+if(EN_PLAY)$('donCard').style.display='none';
 if(!DONAR_URL){$('donBtn').textContent='Donaciones: muy pronto 💛';$('donBtn').disabled=true}
 $('donBtn').onclick=()=>{if(DONAR_URL)window.open(DONAR_URL,'_blank','noopener')};
 
