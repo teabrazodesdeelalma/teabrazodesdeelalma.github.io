@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.teabrazodesdeelalma.twa",
+        "sha256_cert_fingerprints": ["1B:33:72:A4:F1:04:5F:01:A8:2C:4B:62:94:00:D8:F1:71:20:30:6D:B5:C0:2A:6E:24:EA:0A:CE:3F:33:EF:BA"]
+      }
+    }]
