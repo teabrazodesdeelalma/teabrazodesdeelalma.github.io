@@ -101,7 +101,7 @@ main{flex:1;padding:12px 12px 150px;zoom:var(--z,1)}
 .week i small{display:block;font-size:11px;color:var(--mute);font-weight:700}
 .moodmsg{margin:8px 0 0;font-size:15px}
 .alertcard{background:var(--coral2);border-radius:14px;padding:12px;margin-top:10px;font-size:15px}
-.ni{display:flex;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line)}
+.ni{display:flex;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line)}.ni[data-pid]{cursor:pointer}.ni[data-pid]:active{background:var(--line)}.post.flash{box-shadow:0 0 0 3px #f5a37a;transition:box-shadow .4s}
 .ni.new{background:var(--blue2);border-radius:12px}
 #moodbg{position:fixed;inset:0;z-index:-1;background:center/cover no-repeat;opacity:0;transition:opacity .9s}
 #moodbg.on{opacity:1}
@@ -726,16 +726,29 @@ async function loadNotif(){if(!me)return;
   sb.from('comment_feed').select('post_id,author,name,avatar,body,created_at').in('post_id',ids).neq('author',me.id).order('created_at',{ascending:false}).limit(50)]);
  const hs=h.data||[],uids=[...new Set(hs.map(x=>x.user_id))];
  let pm={};if(uids.length){const {data:pr}=await sb.from('profiles').select('id,name,avatar').in('id',uids);pm=Object.fromEntries((pr||[]).map(x=>[x.id,x]))}
- notes=[...hs.map(x=>({k:'hug',at:x.created_at,who:pm[x.user_id]?.name||'Alguien',av:pm[x.user_id]?.avatar||'🫂',post:body[x.post_id]})),
-  ...(c.data||[]).map(x=>({k:'com',at:x.created_at,who:x.name,av:x.avatar,txt:x.body,post:body[x.post_id]}))]
+ notes=[...hs.map(x=>({k:'hug',pid:x.post_id,at:x.created_at,who:pm[x.user_id]?.name||'Alguien',av:pm[x.user_id]?.avatar||'🫂',post:body[x.post_id]})),
+  ...(c.data||[]).map(x=>({k:'com',pid:x.post_id,at:x.created_at,who:x.name,av:x.avatar,txt:x.body,post:body[x.post_id]}))]
   .sort((a,b)=>b.at.localeCompare(a.at)).slice(0,40);
  paintBadge()}
 let seenMem=S.get('seen','1970-01-01T00:00:00Z');const seen=()=>seenMem;
 function paintBadge(){const n=notes.filter(x=>x.at>seen()).length;$('badge').textContent=n>9?'9+':n;$('badge').classList.toggle('hide',!n)}
 $('bell').onclick=()=>{const last=seen();
- $('nlist').innerHTML=notes.length?notes.map(x=>`<div class="ni ${x.at>last?'new':''}"><span>${x.k==='hug'?'🫂':'💬'}</span><div>${x.k==='hug'?`<b>${esc(x.who)}</b> te abrazó`:`<b>${esc(x.who)}</b> te respondió: “${esc(x.txt.slice(0,120))}”`}<small>${ago(x.at)} · en “${esc((x.post||'').slice(0,50))}…”</small></div></div>`).join(''):'<p class="empty">Todavía no tienes avisos. Cuando alguien abrace o responda tus publicaciones, aparecerá aquí.</p>';
+ $('nlist').innerHTML=notes.length?notes.map(x=>`<div class="ni ${x.at>last?'new':''}" data-pid="${x.pid}" data-k="${x.k}" role="button"><span>${x.k==='hug'?'🫂':'💬'}</span><div>${x.k==='hug'?`<b>${esc(x.who)}</b> te abrazó`:`<b>${esc(x.who)}</b> te respondió: “${esc(x.txt.slice(0,120))}”`}<small>${ago(x.at)} · en “${esc((x.post||'').slice(0,50))}…”</small></div></div>`).join(''):'<p class="empty">Todavía no tienes avisos. Cuando alguien abrace o responda tus publicaciones, aparecerá aquí.</p>';
  $('notif').classList.remove('hide');if(notes.length&&notes[0].at>last){seenMem=notes[0].at;S.set('seen',seenMem)}paintBadge()};
 $('closeN').onclick=()=>$('notif').classList.add('hide');
+$('nlist').onclick=e=>{const r=e.target.closest('.ni[data-pid]');if(r)openPost(Number(r.dataset.pid),r.dataset.k==='com')};
+async function openPost(id,withComs){
+ $('notif').classList.add('hide');
+ view='muro';$('compose').classList.add('hide');['muro','soltar','abrazo','silencio','ayuda','moderar'].forEach(x=>$('v-'+x).classList.toggle('hide',x!=='muro'));
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go==='muro'));$('fab').classList.remove('hide');leaveSilencio();
+ if(filter!=='Todas'){filter='Todas';renderFilters()}
+ if(hidden.includes(id)){hidden=hidden.filter(x=>x!==id);S.set('hidden',hidden)}
+ await loadFeed();
+ if(!posts.some(p=>p.id===id)){const {data}=await sb.from('feed').select('*').eq('id',id).maybeSingle();
+  if(!data){msg('Esa publicación ya no está disponible.');return}posts.unshift(data)}
+ if(withComs){openC=id;renderFeed();await loadComs(id)}else renderFeed();
+ const el=document.querySelector(`.post[data-id="${id}"]`);
+ if(el){el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),2500)}}
 setInterval(()=>{if(!document.hidden)loadNotif()},60000);
 /* Tamaño de letra (se guarda en este teléfono) */
 const ZOOMS=[[1,'Normal'],[1.15,'Grande'],[1.3,'Más grande'],[1.5,'Enorme']];
