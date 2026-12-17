@@ -1,8 +1,13 @@
 [{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "io.github.teabrazodesdeelalma.twa",
-        "sha256_cert_fingerprints": ["1B:33:72:A4:F1:04:5F:01:A8:2C:4B:62:94:00:D8:F1:71:20:30:6D:B5:C0:2A:6E:24:EA:0A:CE:3F:33:EF:BA"]
-      }
-    }]
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "io.github.teabrazodesdeelalma.twa",
+    "sha256_cert_fingerprints": [
+      "1B:33:72:A4:F1:04:5F:01:A8:2C:4B:62:94:00:D8:F1:71:20:30:6D:B5:C0:2A:6E:24:EA:0A:CE:3F:33:EF:BA",
+      "2C:AA:FA:F7:98:A0:5B:AD:A3:66:B5:43:29:3D:71:90:40:7E:AD:98:9E:64:EF:C1:ED:AC:D5:53:A9:15:0B:8C",
+      "DC:F3:89:8E:60:76:20:C0:5F:66:B6:4F:90:7F:8F:3D:AD:15:01:72:6F:3C:0A:79:D6:09:CE:57:74:1B:D5:60",
+      "84:0B:59:16:C6:CC:77:AB:06:31:CA:1D:0F:F2:45:6A:D8:91:3A:CB:B3:93:10:0C:F1:41:0F:A6:51:47:FC:B2"
+    ]
+  }
+}]
